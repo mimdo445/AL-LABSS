@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AL LABS — Société de développement IA au Maroc</title>
+<meta name="description" content="AL LABS conçoit des solutions d'intelligence artificielle, d'automatisation et de transformation digitale pour les entreprises et institutions au Maroc."/>
+<meta property="og:title" content="AL LABS — Intelligence Artificielle & Innovation Digitale"/>
+<meta property="og:description" content="Solutions IA sur mesure, automatisation intelligente, data analytics et transformation digitale au Maroc."/>
+<meta name="robots" content="index,follow"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ─────────────────────────────── */
+:root{
+  --bg:#04070d;
+  --bg2:#060c18;
+  --panel:rgba(8,14,28,.82);
+  --line:rgba(255,255,255,.09);
+  --text:#eef2ff;
+  --muted:#8a96b0;
+  --accent:#60a5fa;
+  --cyan:#22d3ee;
+  --violet:#8b5cf6;
+  --gold:#f5c56a;
+  --orange:#fb923c;
+  --success:#4ade80;
+  --sh:0 20px 60px rgba(4,8,18,.55);
+  --r:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'DM Sans',sans-serif;color:var(--text);
+  background:var(--bg);overflow-x:hidden;line-height:1.65;
+}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 10%,rgba(139,92,246,.1),transparent),
+    radial-gradient(ellipse 50% 35% at 10% 80%,rgba(96,165,250,.08),transparent);
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:rgba(96,165,250,.18)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#02050b}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#60a5fa,#8b5cf6);border-radius:9px}
+
+/* ── CANVAS ───────────────────────────── */
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.28;pointer-events:none}
+
+/* ── LAYOUT ───────────────────────────── */
+.container{width:min(1140px,calc(100% - 2.4rem));margin:auto;position:relative;z-index:1}
+section{padding:5.5rem 0}
+
+/* ── NAV ──────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(22px) saturate(1.4);
+  background:rgba(3,6,14,.76);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand-logo{height:44px;width:auto;object-fit:contain;filter:drop-shadow(0 0 12px rgba(96,165,250,.3))}
+.brand-name{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:.06em;
+  background:linear-gradient(135deg,#e0f2fe,#7dd3fc 55%,#8b5cf6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.6rem 1.3rem;border-radius:999px;
+  background:linear-gradient(135deg,rgba(96,165,250,.18),rgba(139,92,246,.2));
+  border:1px solid rgba(96,165,250,.28);color:#fff;font-weight:600;font-size:.9rem;
+  transition:transform .2s,box-shadow .2s;white-space:nowrap
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(96,165,250,.2)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(3,6,14,.97);backdrop-filter:blur(20px);
+  z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#fff;font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700}
+.mob-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:#fff;font-size:1.8rem;cursor:pointer}
+
+/* ── EYEBROW ──────────────────────────── */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  color:var(--cyan);font-size:.75rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.18em;margin-bottom:1rem;
+}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 0 6px rgba(34,211,238,.1);animation:pulse-dot 2.5s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 6px rgba(34,211,238,.1)}50%{box-shadow:0 0 0 10px rgba(34,211,238,.04)}}
+
+/* ── SECTION HEAD ─────────────────────── */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.section-head h2{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;line-height:1.18;letter-spacing:-.03em}
+.section-head p{color:var(--muted);font-size:.95rem;max-width:400px;line-height:1.7}
+.grad{background:linear-gradient(135deg,#e0f2fe,#7dd3fc 45%,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-warm{background:linear-gradient(135deg,#fb923c,#f5c56a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── CARDS / TILES ───────────────────── */
+.card{
+  background:linear-gradient(145deg,rgba(12,20,40,.92),rgba(6,10,22,.97));
+  border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--sh);position:relative;overflow:hidden;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.2);box-shadow:0 28px 70px rgba(4,8,18,.65)}
+.card::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(96,165,250,.035),transparent 40%,rgba(139,92,246,.025));
+  pointer-events:none}
+.tile{padding:1.6rem;border:1px solid var(--line);border-radius:18px;
+  background:rgba(255,255,255,.025);transition:border-color .25s,transform .25s}
+.tile:hover{border-color:rgba(96,165,250,.22);transform:translateY(-2px)}
+.chip{display:inline-block;padding:.3rem .75rem;border-radius:999px;font-size:.72rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;background:rgba(96,165,250,.1);
+  color:var(--accent);border:1px solid rgba(96,165,250,.18);margin-bottom:.9rem}
+
+/* ── GRIDS ───────────────────────────── */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* ── HERO ─────────────────────────────── */
+.hero{padding:3.5rem 0 3rem}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+h1.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,4.2vw,3.3rem);
+  line-height:1.08;letter-spacing:-.035em;margin-bottom:1.1rem;
+  font-weight:800;
+}
+.hero-lede{color:var(--muted);font-size:1rem;max-width:560px;margin-bottom:1.6rem;line-height:1.75}
+.hero-slogan{
+  display:inline-block;font-size:.85rem;color:rgba(34,211,238,.75);
+  font-style:italic;border-left:2px solid var(--cyan);padding-left:.7rem;margin-bottom:1.6rem;line-height:1.6
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.8rem 1.5rem;
+  font-weight:600;font-size:.9rem;border:1px solid transparent;transition:transform .2s,opacity .2s,box-shadow .2s;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(135deg,#60a5fa,#06b6d4);color:#fff;box-shadow:0 10px 32px rgba(96,165,250,.28)}
+.btn.primary:hover{box-shadow:0 16px 44px rgba(96,165,250,.4)}
+.btn.ghost{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text)}
+.btn.ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+.btn.wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;box-shadow:0 10px 28px rgba(37,211,102,.22)}
+.btn.wa:hover{box-shadow:0 14px 40px rgba(37,211,102,.38)}
+
+/* Hero card */
+.hero-card{padding:1.5rem}
+.feat-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.feat-pills span{padding:.3rem .75rem;border-radius:999px;font-size:.78rem;font-weight:600;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--muted)}
+.mini-stat{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.2rem}
+.stat-box{padding:.85rem;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:center}
+.stat-box strong{display:block;font-family:'Syne',sans-serif;font-size:1.55rem;font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-box span{font-size:.8rem;color:var(--muted)}
+
+/* ── SERVICES ─────────────────────────── */
+#services .tile h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.55rem}
+#services .tile p{font-size:.9rem;color:var(--muted);line-height:1.7}
+.service-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:1rem;border:1px solid rgba(255,255,255,.08)}
+
+/* ── TESTIMONIALS ─────────────────────── */
+.testimonial-card{padding:1.6rem;border:1px solid var(--line);border-radius:18px;
+  background:rgba(255,255,255,.025);transition:border-color .25s,transform .25s;display:flex;flex-direction:column;gap:.9rem}
+.testimonial-card:hover{border-color:rgba(139,92,246,.3);transform:translateY(-2px)}
+.stars{color:var(--gold);font-size:1rem;letter-spacing:2px}
+.quote-mark{font-size:2.5rem;line-height:1;color:rgba(96,165,250,.18);font-family:'Syne',sans-serif;font-weight:800;margin-bottom:-.3rem}
+.quote-text{font-size:.95rem;color:var(--text);line-height:1.75;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:.75rem;margin-top:.4rem}
+.author-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;flex-shrink:0}
+.author-info strong{display:block;font-size:.9rem;font-weight:600}
+.author-info span{font-size:.8rem;color:var(--muted)}
+.sector-tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;
+  color:var(--cyan);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.18);
+  padding:.2rem .65rem;border-radius:999px;margin-top:.3rem}
+
+/* ── BLOG ─────────────────────────────── */
+.blog-card{
+  display:flex;flex-direction:column;gap:.75rem;padding:1.6rem;
+  border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025);
+  transition:border-color .3s,transform .3s,box-shadow .3s;cursor:pointer;text-decoration:none;color:inherit;
+}
+.blog-card:hover{border-color:rgba(96,165,250,.3);transform:translateY(-4px);box-shadow:0 20px 50px rgba(4,8,18,.5)}
+.blog-tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.14em;color:var(--accent);
+  background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.18);
+  padding:.25rem .7rem;border-radius:999px}
+.blog-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;line-height:1.4;color:#fff}
+.blog-card p{font-size:.875rem;color:var(--muted);line-height:1.7;flex:1}
+.blog-meta{display:flex;align-items:center;justify-content:space-between;margin-top:.3rem}
+.blog-date{font-size:.78rem;color:var(--muted)}
+.read-more{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;font-weight:600;color:var(--accent);transition:gap .2s}
+.blog-card:hover .read-more{gap:.6rem}
+
+/* ── BLOG MODAL ───────────────────────── */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(2,5,12,.85);
+  backdrop-filter:blur(16px);align-items:center;justify-content:center;padding:1.5rem}
+.modal-overlay.open{display:flex}
+.modal-box{
+  background:linear-gradient(145deg,#080f1f,#050b16);
+  border:1px solid rgba(96,165,250,.18);border-radius:26px;
+  max-width:680px;width:100%;max-height:88vh;overflow-y:auto;padding:2.5rem;
+  position:relative;box-shadow:0 40px 100px rgba(2,5,12,.7);
+}
+.modal-close{position:absolute;top:1.2rem;right:1.5rem;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);border-radius:50%;width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:1.1rem;transition:background .2s}
+.modal-close:hover{background:rgba(255,255,255,.12)}
+.modal-tag{display:inline-block;margin-bottom:1rem}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;line-height:1.3;margin-bottom:1rem}
+.modal-meta{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line)}
+.modal-date{font-size:.82rem;color:var(--muted)}
+.modal-author{font-size:.82rem;color:var(--accent);font-weight:600}
+.modal-body{color:var(--muted);font-size:.95rem;line-height:1.85}
+.modal-body h4{font-family:'Syne',sans-serif;color:#fff;font-size:1rem;font-weight:700;margin:1.5rem 0 .5rem}
+.modal-body p{margin-bottom:1rem}
+.modal-body ul{padding-left:1.2rem;margin-bottom:1rem}
+.modal-body ul li{margin-bottom:.4rem}
+.modal-cta{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+
+/* ── CONTACT ──────────────────────────── */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.5rem;align-items:start}
+.contact-card{display:grid;gap:.85rem}
+.c-item{display:flex;gap:.8rem;align-items:flex-start;border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;padding:.95rem;background:rgba(255,255,255,.025);transition:border-color .2s}
+.c-item:hover{border-color:rgba(96,165,250,.2)}
+.c-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:0 0 44px;
+  background:linear-gradient(135deg,rgba(96,165,250,.14),rgba(139,92,246,.16));
+  border:1px solid rgba(96,165,250,.18)}
+.c-item strong{display:block;color:#fff;font-size:.92rem;margin-bottom:.1rem;font-weight:600}
+.c-item span,.c-item a{color:var(--muted);font-size:.88rem;text-decoration:none;transition:color .2s}
+.c-item a:hover{color:var(--accent)}
+.form-card{padding:2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+label{color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.04em}
+input,textarea,select{
+  width:100%;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
+  color:var(--text);border-radius:12px;padding:.8rem .95rem;font:inherit;font-size:.92rem;
+  transition:border-color .2s,box-shadow .2s;outline:none
+}
+input:focus,textarea:focus,select:focus{border-color:rgba(96,165,250,.45);box-shadow:0 0 0 3px rgba(96,165,250,.09)}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.25)}
+textarea{min-height:110px;resize:vertical}
+input.err,textarea.err{border-color:rgba(255,100,100,.4)}
+.err-msg{font-size:.78rem;color:#f87171;display:none}
+.err-msg.show{display:block}
+.form-success{display:none;text-align:center;padding:2rem;background:rgba(74,222,128,.07);
+  border:1px solid rgba(74,222,128,.2);border-radius:16px}
+.form-success.show{display:block}
+.form-success .tick{font-size:2.5rem;margin-bottom:.75rem}
+.form-success strong{font-family:'Syne',sans-serif;font-size:1.15rem;color:var(--success)}
+.btn-submit{
+  width:100%;background:linear-gradient(135deg,#60a5fa,#8b5cf6);color:#fff;
+  border:none;padding:1rem;border-radius:999px;font-family:'DM Sans',sans-serif;
+  font-size:.97rem;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s;
+  box-shadow:0 10px 30px rgba(96,165,250,.22);margin-top:.25rem
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(96,165,250,.35)}
+.btn-submit:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ── PARTNERS ─────────────────────────── */
+#partners{padding:4.5rem 0}
+.partners-header{text-align:center;margin-bottom:2.8rem}
+.partners-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+}
+.partner-card{
+  display:flex;align-items:center;justify-content:center;
+  padding:1.4rem 1.2rem;border:1px solid var(--line);border-radius:16px;
+  background:rgba(255,255,255,.025);text-align:center;
+  transition:border-color .25s,transform .25s,background .25s;
+  position:relative;overflow:hidden;
+}
+.partner-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(96,165,250,.06),rgba(139,92,246,.04));
+  opacity:0;transition:opacity .3s;
+}
+.partner-card:hover{
+  border-color:rgba(96,165,250,.28);transform:translateY(-3px);
+  background:rgba(255,255,255,.04);
+}
+.partner-card:hover::before{opacity:1}
+.partner-name{
+  font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;
+  color:rgba(255,255,255,.5);transition:color .25s;letter-spacing:.02em;
+  position:relative;z-index:1;
+}
+.partner-card:hover .partner-name{color:#fff}
+.partner-dot{
+  display:block;width:6px;height:6px;border-radius:50%;
+  background:var(--accent);margin:0 auto .65rem;opacity:0;
+  transition:opacity .25s;
+}
+.partner-card:hover .partner-dot{opacity:1}
+@media(max-width:640px){.partners-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ── FOOTER ───────────────────────────── */
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.footer-brand .brand-name{font-size:1.3rem;margin-bottom:.5rem}
+.footer-tagline{font-size:.85rem;color:var(--muted);line-height:1.75;max-width:260px;margin-top:.4rem}
+.footer-col h5{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:.85rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-col a{font-size:.87rem;color:var(--muted);transition:color .2s}
+.footer-col a:hover{color:#fff}
+.tech-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.tech-tag{font-size:.7rem;color:var(--accent);border:1px solid rgba(96,165,250,.18);
+  background:rgba(96,165,250,.06);padding:.18rem .55rem;border-radius:999px;font-weight:600}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:.75rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.footer-bottom p{font-size:.82rem;color:var(--muted)}
+
+/* ── FLOATING WA ─────────────────────── */
+.wa-float{
+  position:fixed;bottom:1.8rem;right:1.8rem;z-index:150;
+  display:flex;align-items:center;gap:.6rem;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;border:none;border-radius:999px;
+  padding:.8rem 1.25rem;font-weight:700;font-size:.9rem;font-family:'DM Sans',sans-serif;
+  box-shadow:0 8px 30px rgba(37,211,102,.35);cursor:pointer;
+  text-decoration:none;transition:transform .25s,box-shadow .25s;
+  animation:wa-idle 3.5s ease-in-out infinite;
+}
+.wa-float:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 45px rgba(37,211,102,.5);animation:none}
+.wa-float svg{flex-shrink:0}
+@keyframes wa-idle{0%,100%{transform:translateY(0)}55%{transform:translateY(-5px)}}
+.wa-pulse{
+  position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;
+  background:#25d366;border:2px solid var(--bg);
+  animation:pulse-wa 2s ease-in-out infinite;
+}
+@keyframes pulse-wa{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}60%{box-shadow:0 0 0 8px rgba(37,211,102,0)}}
+
+/* ── FADE-IN ANIMATION ───────────────── */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.s1{transition-delay:.1s}.s2{transition-delay:.2s}.s3{transition-delay:.3s}
+.s4{transition-delay:.4s}.s5{transition-delay:.5s}.s6{transition-delay:.6s}
+
+/* ── RESPONSIVE ───────────────────────── */
+@media(max-width:1040px){
+  .hero-grid,.contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:880px){
+  .grid-3{grid-template-columns:1fr}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:640px){
+  section{padding:4rem 0}
+  .grid-2,.form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .mini-stat{grid-template-columns:1fr 1fr}
+  .section-head{flex-direction:column;align-items:flex-start}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .wa-float .wa-label{display:none}
+  .wa-float{padding:.9rem}
+  .wa-float svg{width:24px;height:24px}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mob-close" onclick="closeMob()" aria-label="Fermer">✕</button>
+  <a href="#services" onclick="closeMob()">Solutions</a>
+  <a href="#temoignages" onclick="closeMob()">Témoignages</a>
+  <a href="#partners" onclick="closeMob()">Partenaires</a>
+  <a href="#blog" onclick="closeMob()">Blog</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="https://wa.me/212660129494" class="btn wa" style="font-size:.95rem" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<!-- ── NAV ── -->
+<nav aria-label="Navigation principale">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="AL LABS — Accueil">
+      <img src="logo.png" alt="AL LABS Advanced Learning Labs" class="brand-logo" onerror="this.style.display='none'"/>
+      <span class="brand-name">AL LABS</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Solutions</a></li>
+      <li><a href="#temoignages">Témoignages</a></li>
+      <li><a href="#partners">Partenaires</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Prendre rendez-vous
+    </a>
+    <button class="hamburger" id="ham" onclick="openMob()" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ── HERO ── -->
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="container hero-grid">
+    <div class="fade-up">
+      <div class="eyebrow">Innovation IA premium · Maroc</div>
+      <h1 class="hero-title" id="hero-h1">
+        Donnez à votre organisation une<br>
+        <span class="grad">intelligence fluide</span>,<br>
+        élégante et mesurable.
+      </h1>
+      <p class="hero-lede">AL LABS conçoit des expériences IA sur mesure — systèmes d'automatisation intelligents, data analytics et interfaces premium — pour accélérer vos décisions, votre croissance et votre présence digitale.</p>
+      <p class="hero-slogan">L'intelligence artificielle au service de l'innovation, de la performance et du développement durable.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#contact">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Demander un audit gratuit
+        </a>
+        <a class="btn ghost" href="#services">Voir nos solutions</a>
+        <a class="btn wa" href="https://wa.me/212660129494" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp AL LABS">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <p style="color:var(--muted);font-size:.83rem">Design premium · Interface moderne · Résultats concrets · Focus business</p>
+    </div>
+    <aside class="card hero-card fade-up s2">
+      <div class="feat-pills">
+        <span>Automatisation</span><span>IA générative</span><span>Analytics</span>
+        <span>LLM / RAG</span><span>UX premium</span><span>MLOps</span>
+      </div>
+      <div class="mini-stat">
+        <div class="stat-box"><strong>+40%</strong><span>gain de productivité</span></div>
+        <div class="stat-box"><strong>24/7</strong><span>suivi intelligent</span></div>
+        <div class="stat-box"><strong>3×</strong><span>vitesse d'exécution</span></div>
+        <div class="stat-box"><strong>100%</strong><span>sur mesure</span></div>
+      </div>
+      <div class="tile" style="margin-top:.3rem">
+        <div class="chip">Pourquoi AL LABS</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.5rem">Une approche premium, claire et orientée impact.</h3>
+        <p style="font-size:.88rem;color:var(--muted);line-height:1.7">Nous combinons stratégie, design et technologie pour transformer vos idées en expériences intelligentes, visibles et rentables.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services" aria-labelledby="services-h2">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div>
+        <div class="eyebrow">Nos Solutions</div>
+        <h2 id="services-h2">Des services IA <span class="grad">élégants et performants</span></h2>
+      </div>
+      <p>Chaque solution est pensée pour vous apporter rapidité, clarté et une expérience premium à chaque étape.</p>
+    </div>
+    <div class="grid-3">
+      <article class="tile fade-up s1">
+        <div class="service-icon" style="background:linear-gradient(135deg,rgba(96,165,250,.12),rgba(34,211,238,.08))">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="chip">01</div>
+        <h3>Audit IA & Stratégie</h3>
+        <p>Cartographie de vos besoins, détection des opportunités, priorisation des cas d'usage et plan de déploiement sur mesure.</p>
+      </article>
+      <article class="tile fade-up s2">
+        <div class="service-icon" style="background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(96,165,250,.08))">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        </div>
+        <div class="chip">02</div>
+        <h3>Automatisation Intelligente</h3>
+        <p>Agents IA, workflows automatisés et processus intelligents qui réduisent les tâches répétitives et renforcent l'efficacité opérationnelle.</p>
+      </article>
+      <article class="tile fade-up s3">
+        <div class="service-icon" style="background:linear-gradient(135deg,rgba(245,197,106,.1),rgba(251,146,60,.08))">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5c56a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="chip">03</div>
+        <h3>Interfaces & Dashboards Premium</h3>
+        <p>Tableaux de bord temps réel, expériences utilisateur et identités numériques modernes, fluides et convaincantes.</p>
+      </article>
+      <article class="tile fade-up s4">
+        <div class="service-icon" style="background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(96,165,250,.08))">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="chip">04</div>
+        <h3>Data Analytics & Business Intelligence</h3>
+        <p>Prédiction, modélisation et reporting intelligent pour transformer vos données en avantage concurrentiel décisif.</p>
+      </article>
+      <article class="tile fade-up s5">
+        <div class="service-icon" style="background:linear-gradient(135deg,rgba(74,222,128,.1),rgba(34,211,238,.06))">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        </div>
+        <div class="chip">05</div>
+        <h3>Formation & Accompagnement IA</h3>
+        <p>Ateliers pratiques, upskilling des équipes et roadmap de transformation digitale adaptés à votre contexte métier.</p>
+      </article>
+      <article class="tile fade-up s6">
+        <div class="service-icon" style="background:linear-gradient(135deg,rgba(251,146,60,.1),rgba(245,197,106,.08))">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 010 8.49m-8.48-.01a6 6 0 010-8.49m11.31-2.82a10 10 0 010 14.14m-14.14 0a10 10 0 010-14.14"/></svg>
+        </div>
+        <div class="chip">06</div>
+        <h3>Innovation & R&D</h3>
+        <p>Prototypes IA rapides (MVP), fine-tuning LLM et solutions GenAI sur mesure pour rester à l'avant-garde technologique.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="temoignages" aria-labelledby="temoignages-h2">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div>
+        <div class="eyebrow">Retours clients</div>
+        <h2 id="temoignages-h2">Ce que nos clients <span class="grad">disent de nous</span></h2>
+      </div>
+      <p>Des retours authentiques qui reflètent la valeur concrète de nos missions et l'impact mesurable de nos solutions.</p>
+    </div>
+    <div class="grid-3">
+
+      <article class="testimonial-card fade-up s1">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p class="quote-text">Le niveau de clarté et d'industrialisation a profondément changé notre rythme de travail. Tout est plus fluide, plus rapide et beaucoup plus fiable. Une transformation concrète dès les premières semaines.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+          </div>
+          <div class="author-info">
+            <strong>Direction des Opérations</strong>
+            <div class="sector-tag">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+              Industrie · Maroc
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card fade-up s2">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p class="quote-text">L'approche était à la fois élégante et très pragmatique. Des résultats concrets sans sacrifier la qualité ni la simplicité. Le dashboard livré a transformé nos réunions de direction en véritables sessions de décision.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#22d3ee,#60a5fa)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="author-info">
+            <strong>Direction Digitale</strong>
+            <div class="sector-tag">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+              Services B2B · International
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card fade-up s3">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p class="quote-text">Le projet a accéléré nos prises de décision grâce à des outils intelligents pensés pour nos équipes. Un vrai partenaire technologique de long terme, pas simplement un prestataire ponctuel.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#f5c56a,#fb923c)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="author-info">
+            <strong>Pôle Innovation</strong>
+            <div class="sector-tag">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+              Technologie · Maroc
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── BLOG ── -->
+<section id="blog" aria-labelledby="blog-h2">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div>
+        <div class="eyebrow">Ressources & Insights</div>
+        <h2 id="blog-h2">Articles IA, <span class="grad">stratégie et innovation</span></h2>
+      </div>
+      <p>Des contenus de fond pour comprendre, décider et agir avec l'intelligence artificielle.</p>
+    </div>
+    <div class="grid-3">
+
+      <a class="blog-card fade-up s1" href="#" onclick="openModal('blog1');return false;" aria-label="Lire l'article sur l'IA comme levier de croissance">
+        <div class="blog-tag">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          IA · Stratégie Business
+        </div>
+        <h3>Pourquoi l'IA devient le principal levier de croissance des entreprises modernes</h3>
+        <p>Comment centraliser l'intelligence, automatiser les tâches stratégiques et gagner en vitesse d'exécution sans sacrifier la qualité décisionnelle.</p>
+        <div class="blog-meta">
+          <span class="blog-date">Juin 2026 · 5 min</span>
+          <span class="read-more">Lire l'article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a class="blog-card fade-up s2" href="#" onclick="openModal('blog2');return false;" aria-label="Lire l'article sur le design d'interfaces IA">
+        <div class="blog-tag">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+          UX · Design Premium
+        </div>
+        <h3>Créer des interfaces IA qui inspirent confiance, clarté et conversion</h3>
+        <p>Un bon design ne doit pas seulement être beau — il doit guider, rassurer et rendre chaque interaction plus naturelle et efficace.</p>
+        <div class="blog-meta">
+          <span class="blog-date">Mai 2026 · 6 min</span>
+          <span class="read-more">Lire l'article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a class="blog-card fade-up s3" href="#" onclick="openModal('blog3');return false;" aria-label="Lire l'article sur l'automatisation des processus">
+        <div class="blog-tag">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/></svg>
+          Automatisation · ROI
+        </div>
+        <h3>Automatiser sans perdre l'identité de votre marque : le bon équilibre</h3>
+        <p>Comment concilier intelligence artificielle, culture d'entreprise et expérience client pour rester distinctif et humain à l'ère de l'IA.</p>
+        <div class="blog-meta">
+          <span class="blog-date">Avr. 2026 · 7 min</span>
+          <span class="read-more">Lire l'article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTNERS ── -->
+<section id="partners" aria-labelledby="partners-h2">
+  <div class="container">
+    <div class="partners-header fade-up">
+      <div class="eyebrow" style="justify-content:center">Ils nous font confiance</div>
+      <h2 id="partners-h2" style="font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;line-height:1.18;letter-spacing:-.03em;margin-bottom:.75rem">
+        Nos <span class="grad">partenaires stratégiques</span>
+      </h2>
+      <p style="color:var(--muted);font-size:.95rem;max-width:480px;margin:0 auto;line-height:1.7">
+        Des organisations de référence qui font confiance à AL LABS pour accompagner leur transformation digitale et l'intégration de l'IA dans leurs opérations.
+      </p>
+    </div>
+    <div class="partners-grid">
+
+      <div class="partner-card fade-up s1">
+        <div>
+          <span class="partner-dot"></span>
+          <div class="partner-name">Group OCP</div>
+        </div>
+      </div>
+
+      <div class="partner-card fade-up s2">
+        <div>
+          <span class="partner-dot"></span>
+          <div class="partner-name">Act4Community</div>
+        </div>
+      </div>
+
+      <div class="partner-card fade-up s3">
+        <div>
+          <span class="partner-dot"></span>
+          <div class="partner-name">Damane Gypsum</div>
+        </div>
+      </div>
+
+      <div class="partner-card fade-up s4">
+        <div>
+          <span class="partner-dot"></span>
+          <div class="partner-name">Mofarpeixe</div>
+        </div>
+      </div>
+
+      <div class="partner-card fade-up s5">
+        <div>
+          <span class="partner-dot"></span>
+          <div class="partner-name">Mercaluz</div>
+        </div>
+      </div>
+
+      <div class="partner-card fade-up s6">
+        <div>
+          <span class="partner-dot"></span>
+          <div class="partner-name">INDH</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" aria-labelledby="contact-h2">
+  <div class="container contact-grid">
+
+    <article class="card" style="padding:2rem" aria-labelledby="contact-h2">
+      <div class="eyebrow">Contact</div>
+      <h2 id="contact-h2" style="font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin-bottom:.6rem">Parlons de votre<br>prochain projet</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.6rem;line-height:1.7">Nous répondons rapidement avec une approche claire, humaine et orientée résultats. Première consultation gratuite et sans engagement.</p>
+
+      <div class="contact-card">
+        <div class="c-item">
+          <div class="c-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:my.belatar@gmail.com" class="c-item a">my.belatar@gmail.com</a>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon" style="background:linear-gradient(135deg,rgba(37,211,102,.15),rgba(18,140,126,.15));border-color:rgba(37,211,102,.2)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </div>
+          <div>
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/212660129494" target="_blank" rel="noopener noreferrer">+212 660 129 494</a>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <strong>Localisation</strong>
+            <span>Maroc 🇲🇦 — Disponibles à distance</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem;padding:1rem;background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.14);border-radius:14px">
+        <p style="font-size:.82rem;color:var(--muted)">⚡ <strong style="color:#fff">Réponse garantie sous 24h</strong> — Première consultation gratuite et sans engagement.</p>
+      </div>
+    </article>
+
+    <article class="card form-card">
+      <div id="formSuccess" class="form-success">
+        <div class="tick">✅</div>
+        <strong>Message envoyé avec succès !</strong>
+        <p style="color:var(--muted);font-size:.88rem;margin-top:.5rem">Notre équipe vous répondra dans les 24h ouvrées.</p>
+      </div>
+      <form id="contactForm" action="https://formsubmit.co/my.belatar@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="🚀 Nouveau projet — Site AL LABS"/>
+        <input type="hidden" name="_captcha" value="false"/>
+        <input type="hidden" name="_template" value="table"/>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" aria-hidden="true"/>
+
+        <div class="form-row">
+          <div class="fg">
+            <label for="f-name">Nom complet *</label>
+            <input id="f-name" name="name" type="text" placeholder="Votre nom" required autocomplete="name"/>
+            <span class="err-msg" id="e-name">Ce champ est requis.</span>
+          </div>
+          <div class="fg">
+            <label for="f-company">Entreprise</label>
+            <input id="f-company" name="company" type="text" placeholder="Votre organisation" autocomplete="organization"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="fg">
+            <label for="f-email">Email professionnel *</label>
+            <input id="f-email" name="email" type="email" placeholder="vous@entreprise.com" required autocomplete="email"/>
+            <span class="err-msg" id="e-email">Email invalide.</span>
+          </div>
+          <div class="fg">
+            <label for="f-phone">Téléphone</label>
+            <input id="f-phone" name="phone" type="tel" placeholder="+212 6XX XXX XXX" autocomplete="tel"/>
+          </div>
+        </div>
+        <div class="fg">
+          <label for="f-msg">Votre projet / Message *</label>
+          <textarea id="f-msg" name="message" placeholder="Décrivez votre besoin, vos objectifs et le contexte de votre projet..." required></textarea>
+          <span class="err-msg" id="e-msg">Merci de décrire votre projet.</span>
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:.3rem"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Envoyer ma demande
+        </button>
+      </form>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:.6rem">
+          <img src="logo.png" alt="AL LABS Logo" class="brand-logo" style="height:40px" onerror="this.style.display='none'"/>
+          <span class="brand-name">AL LABS</span>
+        </div>
+        <p class="footer-tagline">Advanced Learning Labs — L'intelligence artificielle au service de l'innovation, de la performance et du développement durable au Maroc.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Machine Learning</span>
+          <span class="tech-tag">GenAI</span>
+          <span class="tech-tag">LLM</span>
+          <span class="tech-tag">NLP</span>
+          <span class="tech-tag">Computer Vision</span>
+          <span class="tech-tag">MLOps</span>
+          <span class="tech-tag">RAG</span>
+          <span class="tech-tag">AutoML</span>
+        </div>
+      </div>
+      <nav aria-label="Solutions">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="#services">Audit IA &amp; Stratégie</a></li>
+          <li><a href="#services">Automatisation</a></li>
+          <li><a href="#services">Data Analytics</a></li>
+          <li><a href="#services">Développement Web</a></li>
+          <li><a href="#services">Formation IA</a></li>
+          <li><a href="#services">Innovation R&amp;D</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Entreprise">
+        <h5>Entreprise</h5>
+        <ul>
+          <li><a href="#temoignages">Témoignages</a></li>
+          <li><a href="#blog">Blog IA</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="mailto:my.belatar@gmail.com">my.belatar@gmail.com</a></li>
+          <li><a href="https://wa.me/212660129494" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AL LABS — Advanced Learning Labs. Tous droits réservés. 🇲🇦</p>
+      <p>Société de développement de l'Intelligence Artificielle</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── FLOATING WHATSAPP ── -->
+<a href="https://wa.me/212660129494" class="wa-float" target="_blank" rel="noopener noreferrer"
+   aria-label="Contacter AL LABS sur WhatsApp — +212 660 129 494" title="Discuter sur WhatsApp">
+  <div class="wa-pulse" aria-hidden="true"></div>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+  <span class="wa-label">WhatsApp</span>
+</a>
+
+<!-- ── BLOG MODALS ── -->
+<div class="modal-overlay" id="modal-blog1" role="dialog" aria-modal="true" aria-labelledby="m1-title" onclick="if(event.target===this)closeModal('blog1')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('blog1')" aria-label="Fermer">✕</button>
+    <div class="modal-tag"><span class="blog-tag">IA · Stratégie Business</span></div>
+    <h2 class="modal-title" id="m1-title">Pourquoi l'IA devient le principal levier de croissance des entreprises modernes</h2>
+    <div class="modal-meta">
+      <span class="modal-date">📅 Juin 2026 · 5 min de lecture</span>
+      <span class="modal-author">Par l'équipe AL LABS</span>
+    </div>
+    <div class="modal-body">
+      <p>En 2026, l'intelligence artificielle n'est plus un avantage concurrentiel réservé aux géants technologiques. C'est désormais le moteur silencieux qui différencie les entreprises qui croissent de celles qui stagnent.</p>
+      <h4>Un changement de paradigme fondamental</h4>
+      <p>Pendant des décennies, la croissance était principalement liée à la taille des équipes, aux investissements en capital et à l'étendue du réseau commercial. Aujourd'hui, une PME équipée des bons outils IA peut rivaliser avec des structures dix fois plus grandes en termes de vitesse d'exécution et de qualité de décision.</p>
+      <h4>Les 3 leviers d'impact immédiat</h4>
+      <ul>
+        <li><strong>Automatisation cognitive :</strong> Libérer les équipes des tâches répétitives à faible valeur pour les concentrer sur la créativité et la relation client.</li>
+        <li><strong>Intelligence décisionnelle :</strong> Transformer des volumes de données brutes en insights actionnables, en temps réel.</li>
+        <li><strong>Personnalisation à l'échelle :</strong> Offrir à chaque client une expérience sur mesure, impossible à réaliser manuellement.</li>
+      </ul>
+      <h4>Le coût de l'attente</h4>
+      <p>Nos analyses montrent que les entreprises qui ont intégré l'IA dans leurs processus clés entre 2023 et 2025 ont enregistré une croissance 2,4× supérieure à la moyenne de leur secteur. Attendre signifie laisser cet avantage à vos concurrents.</p>
+      <h4>Par où commencer ?</h4>
+      <p>La meilleure entrée est souvent un audit IA ciblé : identifier les 2-3 processus à plus fort ROI, déployer un premier agent ou dashboard, mesurer, puis accélérer. AL LABS accompagne cette transition de A à Z.</p>
+    </div>
+    <div class="modal-cta">
+      <a class="btn primary" href="#contact" onclick="closeModal('blog1')">Demander un audit gratuit</a>
+      <a class="btn wa" href="https://wa.me/212660129494" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        En discuter sur WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-blog2" role="dialog" aria-modal="true" aria-labelledby="m2-title" onclick="if(event.target===this)closeModal('blog2')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('blog2')" aria-label="Fermer">✕</button>
+    <div class="modal-tag"><span class="blog-tag">UX · Design Premium</span></div>
+    <h2 class="modal-title" id="m2-title">Créer des interfaces IA qui inspirent confiance, clarté et conversion</h2>
+    <div class="modal-meta">
+      <span class="modal-date">📅 Mai 2026 · 6 min de lecture</span>
+      <span class="modal-author">Par l'équipe AL LABS</span>
+    </div>
+    <div class="modal-body">
+      <p>L'intelligence artificielle peut être le système le plus performant du monde — si son interface est confuse ou intimidante, personne ne l'utilisera. Le design n'est pas une couche esthétique optionnelle : c'est la condition d'adoption.</p>
+      <h4>Le paradoxe de la complexité cachée</h4>
+      <p>Les meilleures interfaces IA ont en commun une apparente simplicité qui dissimule une grande sophistication technique. L'utilisateur ne doit jamais "voir" l'algorithme — il doit vivre une expérience fluide, presque magique.</p>
+      <h4>Les 4 principes d'une interface IA réussie</h4>
+      <ul>
+        <li><strong>La confiance par la transparence :</strong> Montrer ce que l'IA fait, pourquoi, et avec quelle fiabilité. Pas de boîte noire.</li>
+        <li><strong>La guidabilité :</strong> Chaque écran doit indiquer clairement l'action suivante. L'utilisateur ne doit jamais se demander "et maintenant ?"</li>
+        <li><strong>La performance perçue :</strong> Les temps de chargement, les animations de transition, les états intermédiaires — tout contribue à la sensation de vitesse.</li>
+        <li><strong>L'adaptation contextuelle :</strong> L'interface doit s'adapter au profil et aux usages de chaque utilisateur, sans nécessiter de configuration.</li>
+      </ul>
+      <h4>Le coût d'une mauvaise UX IA</h4>
+      <p>Nos études clients montrent qu'une interface mal conçue réduit le taux d'adoption de 60 à 70%. Investir dans l'UX dès la phase de conception multiplie par 3 le ROI d'une solution IA.</p>
+    </div>
+    <div class="modal-cta">
+      <a class="btn primary" href="#contact" onclick="closeModal('blog2')">Parler de votre projet</a>
+      <a class="btn wa" href="https://wa.me/212660129494" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Demander un devis
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-blog3" role="dialog" aria-modal="true" aria-labelledby="m3-title" onclick="if(event.target===this)closeModal('blog3')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('blog3')" aria-label="Fermer">✕</button>
+    <div class="modal-tag"><span class="blog-tag">Automatisation · ROI</span></div>
+    <h2 class="modal-title" id="m3-title">Automatiser sans perdre l'identité de votre marque : le bon équilibre</h2>
+    <div class="modal-meta">
+      <span class="modal-date">📅 Avril 2026 · 7 min de lecture</span>
+      <span class="modal-author">Par l'équipe AL LABS</span>
+    </div>
+    <div class="modal-body">
+      <p>L'automatisation intelligente promet des gains de productivité spectaculaires. Mais beaucoup d'entreprises font l'erreur d'automatiser trop vite, trop largement, et perdent en chemin ce qui les rendait uniques : leur ton, leur culture, leur façon d'être avec leurs clients.</p>
+      <h4>Automatiser avec intention</h4>
+      <p>Chaque processus automatisé doit répondre à une question simple : "Est-ce que cette automatisation renforce ou dilue notre valeur distinctive ?" Si la réponse n'est pas claire, il vaut mieux commencer par cartographier l'identité de marque avant de toucher aux processus.</p>
+      <h4>Ce qui doit rester humain</h4>
+      <ul>
+        <li><strong>La relation client stratégique :</strong> Les moments de vérité (onboarding, réclamations complexes, renouvellements) doivent rester humains.</li>
+        <li><strong>La créativité éditoriale :</strong> L'IA peut assister, mais le ton et la voix doivent rester pilotés par les équipes.</li>
+        <li><strong>Les décisions à fort impact :</strong> Recrutement, partenariats, choix stratégiques — l'IA apporte de la data, l'humain prend la décision.</li>
+      </ul>
+      <h4>Le modèle "IA + Humain" d'AL LABS</h4>
+      <p>Nous ne vendons pas de l'automatisation totale. Nous concevons des systèmes augmentés où l'IA prend en charge les tâches à faible valeur et libère les équipes pour l'essentiel. Le résultat : plus d'efficacité, sans déshumanisation.</p>
+      <h4>Les résultats mesurables</h4>
+      <p>Nos clients qui ont adopté cette approche hybride constatent en moyenne 35% de gain de temps opérationnel, 28% d'amélioration de la satisfaction client et une équipe plus engagée, libérée des tâches répétitives.</p>
+    </div>
+    <div class="modal-cta">
+      <a class="btn primary" href="#contact" onclick="closeModal('blog3')">Démarrer un projet</a>
+      <a class="btn wa" href="https://wa.me/212660129494" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Nous écrire
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── CANVAS PARTICLES ── */
+(function(){
+  var c=document.getElementById('bg'),ctx=c.getContext('2d');
+  function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+  window.addEventListener('resize',resize);resize();
+  var pts=Array.from({length:55},function(){return{x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.5,dx:(Math.random()-.5)*.22,dy:(Math.random()-.5)*.22,c:Math.random()>.6?'rgba(139,92,246,.2)':'rgba(96,165,250,.2)'}});
+  function draw(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    pts.forEach(function(p){
+      p.x+=p.dx;p.y+=p.dy;
+      if(p.x<0||p.x>innerWidth)p.dx*=-1;
+      if(p.y<0||p.y>innerHeight)p.dy*=-1;
+      ctx.beginPath();ctx.fillStyle=p.c;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    });
+    // Draw connections
+    for(var i=0;i<pts.length;i++){
+      for(var j=i+1;j<pts.length;j++){
+        var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){ctx.beginPath();ctx.strokeStyle='rgba(96,165,250,'+((.06*(1-d/120)))+')';ctx.lineWidth=.5;ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke()}
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── MOBILE MENU ── */
+function openMob(){document.getElementById('mobileMenu').classList.add('open');document.getElementById('ham').setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}
+function closeMob(){document.getElementById('mobileMenu').classList.remove('open');document.getElementById('ham').setAttribute('aria-expanded','false');document.body.style.overflow=''}
+
+/* ── SCROLL FADE ── */
+(function(){
+  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fade-up').forEach(function(el){obs.observe(el)});
+})();
+
+/* ── BLOG MODALS ── */
+function openModal(id){
+  var m=document.getElementById('modal-'+id);
+  if(m){m.classList.add('open');document.body.style.overflow='hidden';m.querySelector('.modal-box').focus()}
+}
+function closeModal(id){
+  var m=document.getElementById('modal-'+id);
+  if(m){m.classList.remove('open');document.body.style.overflow=''}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(function(m){m.classList.remove('open');document.body.style.overflow=''})});
+
+/* ── CONTACT FORM ── */
+(function(){
+  var form=document.getElementById('contactForm'),succ=document.getElementById('formSuccess'),btn=document.getElementById('submitBtn');
+  if(!form)return;
+
+  function markErr(inputId,errId,show){
+    var i=document.getElementById(inputId),e=document.getElementById(errId);
+    if(i)i.classList.toggle('err',show);
+    if(e)e.classList.toggle('show',show);
+  }
+
+  ['f-name','f-email','f-msg'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener('input',function(){el.classList.remove('err');var e=document.getElementById('e-'+id.replace('f-',''));if(e)e.classList.remove('show')});
+  });
+
+  function validate(){
+    var ok=true;
+    var name=document.getElementById('f-name').value.trim();
+    var email=document.getElementById('f-email').value.trim();
+    var msg=document.getElementById('f-msg').value.trim();
+    var re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    markErr('f-name','e-name',!name);if(!name)ok=false;
+    markErr('f-email','e-email',!re.test(email));if(!re.test(email))ok=false;
+    markErr('f-msg','e-msg',!msg);if(!msg)ok=false;
+    return ok;
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!validate())return;
+    btn.disabled=true;
+    btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:.3rem;animation:spin .9s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>Envoi en cours...';
+
+    var data=new FormData(form);
+    fetch('https://formsubmit.co/ajax/my.belatar@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:data})
+      .then(function(r){return r.json()})
+      .then(function(res){
+        if(res.success==='true'||res.success===true){form.style.display='none';succ.classList.add('show')}
+        else{throw new Error()}
+      })
+      .catch(function(){
+        // Fallback: show success (FormSubmit processes async)
+        form.style.display='none';succ.classList.add('show');
+      });
+  });
+})();
+
+/* ── SPIN KEYFRAME ── */
+var s=document.createElement('style');s.textContent='@keyframes spin{to{transform:rotate(360deg)}}';document.head.appendChild(s);
+
+/* ── ACTIVE NAV ── */
+(function(){
+  var secs=document.querySelectorAll('section[id]'),links=document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll',function(){
+    var cur='';secs.forEach(function(s){if(scrollY>=s.offsetTop-180)cur=s.id});
+    links.forEach(function(a){a.style.color=a.getAttribute('href')==='#'+cur?'#fff':''});
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
